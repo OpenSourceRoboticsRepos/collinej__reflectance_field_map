@@ -95,7 +95,8 @@ The outputs in `/out` are the executed notebook and the files the notebook write
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2023/repos/collinej__reflectance_field_map
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/collinej__reflectance_field_map.git
+cd collinej__reflectance_field_map
 docker build --progress=plain -t osrr/collinej__reflectance_field_map:demo .
 docker run --rm --name osrr_rfm -v $PWD/out:/out osrr/collinej__reflectance_field_map:demo
 # own data (paper .rays format) placed in ./out, upstream grid size (~50 GB RAM):
