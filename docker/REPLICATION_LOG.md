@@ -4,23 +4,23 @@ year: 2023
 repo: collinej__reflectance_field_map
 url: https://github.com/collinej/reflectance_field_map
 commit: 6e93430
-paper: The Reflectance Field Map: Mapping Glass and Specular Surfaces in Dynamic Environments
+paper: "The Reflectance Field Map: Mapping Glass and Specular Surfaces in Dynamic Environments"
 languages: Python (Jupyter notebook)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/simulate_rays.py, docker/patch_notebook.py, docker/evaluate.py
 base_image: python:3.8-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: synthetic (paper dataset bbb3_glass_eval_111716.rays not public; simulated 2240 scans / 2.42M rays, 97 MB, generated at run time)
 demo: simulate 2D lidar loops in a room with a glass pane, a mirror and a walking person; execute upstream pyRFM.ipynb headless (nbconvert); score allkept map vs ground truth and a naive occupancy grid
 run_command: docker build --progress=plain -t osrr/collinej__reflectance_field_map:demo . && docker run --rm --name osrr_rfm osrr/collinej__reflectance_field_map:demo
 result: partial
-result_detail: notebook runs end to end on synthetic data (82 s); RFM keeps glass 1.00 / mirror 1.00 / walls 1.00, 0 ghost and 0 spurious cells vs occupancy grid glass 0.00, mirror 0.07, 477 ghost cells; [demo] RESULT: PASS; paper data unavailable
-fixes: %matplotlib widget -> inline for headless nbconvert; rayfile and W,H made env-configurable (upstream 800x1200x1440 grid needs ~50 GB RAM); missing import sys in export cell (NameError); synthetic data generator since paper dataset is not released
+result_detail: "notebook runs end to end on synthetic data (82 s); RFM keeps glass 1.00 / mirror 1.00 / walls 1.00, 0 ghost and 0 spurious cells vs occupancy grid glass 0.00, mirror 0.07, 477 ghost cells; [demo] RESULT: PASS; paper data unavailable"
+fixes: "%matplotlib widget -> inline for headless nbconvert; rayfile and W,H made env-configurable (upstream 800x1200x1440 grid needs ~50 GB RAM); missing import sys in export cell (NameError); synthetic data generator since paper dataset is not released"
 image_size: 607 MB
 build_minutes: 4
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
